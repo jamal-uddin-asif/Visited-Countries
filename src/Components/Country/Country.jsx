@@ -8,6 +8,7 @@ const Country = ({ country,handleVisitedFlags}) => {
   const[visited, setVisited] = useState(false);
   const handleVisited = ()=>{
     setVisited(!visited)
+    handleVisitedFlags(country)
 
 
   }
@@ -27,7 +28,7 @@ const Country = ({ country,handleVisitedFlags}) => {
         <span>population: {population.population}</span>
         <p>region: {region.region}</p>
         <button onClick={handleVisited} className={`bg-fuchsia-500 text-white p-1 rounded-xl hover:bg-emerald-500 ${visited && 'bg-green-500'}`}>{visited? 'Visited ': 'Not Visited'}</button>
-        <button onClick={()=>handleVisitedFlags(country)} className={`bg-fuchsia-500 text-white p-1 rounded-xl hover:bg-emerald-500`}>Visited Flag</button>
+        
       </div>
     </>
   );
